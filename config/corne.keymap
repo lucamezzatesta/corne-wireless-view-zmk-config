@@ -9,7 +9,7 @@
 #include <dt-bindings/zmk/keys.h>
 
 &mt {
-    flavor = "tap-preferred";
+    flavor = "balanced";
     tapping-term-ms = <350>;
 };
 
@@ -22,24 +22,14 @@
             key-positions = <40 41>;
         };
 
-        accent_e {
-            bindings = <&accent_e>;
-            key-positions = <40 36 3>;
+        caps_word {
+            bindings = <&caps_word>;
+            key-positions = <16 19>;
         };
 
-        accent_a {
-            bindings = <&accent_a>;
-            key-positions = <40 36 12>;
-        };
-
-        accent_o {
-            bindings = <&accent_o>;
-            key-positions = <40 36 9>;
-        };
-
-        accent_u {
-            bindings = <&accent_u>;
-            key-positions = <40 36 7>;
+        gaming_toggle {
+            bindings = <&tog 4>;
+            key-positions = <36 37>;
         };
     };
 
@@ -49,70 +39,6 @@
             label = "SHIFT_LOCK";
             #binding-cells = <0>;
             bindings = <&kp LEFT_SHIFT>, <&caps_word>;
-        };
-
-        layer_1: layer_1 {
-            compatible = "zmk,behavior-tap-dance";
-            label = "LAYER_1";
-            #binding-cells = <0>;
-            bindings = <&mo 1>, <&mo 1>, <&tog 1>;
-        };
-
-        layer_2: layer_2 {
-            compatible = "zmk,behavior-tap-dance";
-            label = "LAYER_2";
-            #binding-cells = <0>;
-            bindings = <&mo 2>, <&mo 2>, <&tog 2>;
-        };
-
-        open_bracket: open_bracket {
-            compatible = "zmk,behavior-tap-dance";
-            label = "OPEN_BRACKET";
-            #binding-cells = <0>;
-            bindings =
-                <&kp LEFT_PARENTHESIS>,
-                <&kp LEFT_BRACKET>,
-                <&kp LEFT_BRACE>;
-        };
-
-        close_bracket: close_bracket {
-            compatible = "zmk,behavior-tap-dance";
-            label = "CLOSE_BRACKET";
-            #binding-cells = <0>;
-            bindings =
-                <&kp RIGHT_PARENTHESIS>,
-                <&kp RIGHT_BRACKET>,
-                <&kp RIGHT_BRACE>;
-        };
-    };
-
-    macros {
-        accent_e: accent_e {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LA(GRAVE) &kp E>;
-            label = "ACCENT_E";
-        };
-
-        accent_a: accent_a {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LA(GRAVE) &kp A>;
-            label = "ACCENT_A";
-        };
-
-        accent_o: accent_o {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LA(GRAVE) &kp O>;
-            label = "ACCENT_O";
-        };
-
-        accent_u: accent_u {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LA(GRAVE) &kp U>;
-            label = "ACCENT_U";
         };
     };
 
@@ -128,26 +54,10 @@
 
             display-name = "Base";
             bindings = <
-&mt LG(TAB) TAB   &mt LG(Q) Q  &mt LG(W) W  &mt LG(E) E   &mt LG(R) R  &mt LG(T) T                    &mt LG(Y) Y          &mt LG(U) U  &mt LG(I) I          &mt LG(O) O            &mt LG(P) P                  &gresc
-&kp LEFT_CONTROL  &mt LG(A) A  &mt LG(S) S  &mt LG(D) D   &mt LG(F) F  &mt LG(G) G                    &mt LG(H) H          &mt LG(J) J  &mt LG(K) K          &mt LG(L) L            &mt LG(SEMICOLON) SEMICOLON  &mt LG(SQT) SQT
-&kp LEFT_GUI      &mt LG(Z) Z  &mt LG(X) X  &mt LG(C) C   &mt LG(V) V  &mt LG(B) B                    &mt LG(N) N          &mt LG(M) M  &mt LG(COMMA) COMMA  &mt LG(PERIOD) PERIOD  &mt LG(SLASH) SLASH          &mt LG(ENTER) ENTER
-                                            &kp LEFT_ALT  &shift_lock  &mt LA(BACKSPACE) BACKSPACE    &mt LG(SPACE) SPACE  &layer_1     &layer_2
-            >;
-        };
-
-        symbols {
-            // -----------------------------------------------------------------------------------------
-            // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
-            // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
-            // | SHFT |     |     |     |     |     |   |  _  |  +  |  {  |  }  | "|" |  ~   |
-            //                    | GUI |     | SPC |   | ENT |     | ALT |
-
-            display-name = "Symbols";
-            bindings = <
-&trans  &kp EXCL   &kp AT                &kp HASH        &kp DLLR   &kp PRCNT           &kp CARET          &kp AMPS       &kp ASTERISK   &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans
-&trans  &kp GRAVE  &kp LS(LA(NUMBER_2))  &kp MINUS       &kp EQUAL  &kp LEFT_BRACKET    &kp RIGHT_BRACKET  &kp BACKSLASH  &open_bracket  &close_bracket        &kp COLON              &kp DOUBLE_QUOTES
-&trans  &kp TILDE  &kp LA(NUMBER_3)      &kp UNDERSCORE  &kp PLUS   &kp LEFT_BRACE      &kp RIGHT_BRACE    &kp PIPE       &kp LESS_THAN  &kp GREATER_THAN      &kp QUESTION           &trans
-                                         &trans          &trans     &trans              &trans             &trans         &trans
+&none  &mt LG(Q) Q  &mt LG(W) W  &mt LG(E) E       &mt LG(R) R      &mt LG(T) T                    &mt RG(Y) Y  &mt RG(U) U  &mt RG(I) I          &mt RG(O) O            &mt LG(P) P          &none
+&none  &mt RCTRL A  &mt LALT S   &mt LGUI D        &mt LSHIFT F     &mt LG(G) G                    &mt RG(H) H  &mt RSHFT J  &mt RGUI K           &mt RALT L             &mt RCTRL SEMICOLON  &none
+&none  &mt LG(Z) Z  &mt LG(X) X  &mt LG(C) C       &mt LG(V) V      &mt LG(B) B                    &mt RG(N) N  &mt RG(M) M  &mt RG(COMMA) COMMA  &mt LG(PERIOD) PERIOD  &mt LG(SLASH) SLASH  &none
+                                 &mt ESCAPE ENTER  &mt LS(TAB) TAB  &mt LA(BACKSPACE) BACKSPACE    &kp SPACE    &mo 2        &mo 1
             >;
         };
 
@@ -160,22 +70,49 @@
 
             display-name = "Numpad";
             bindings = <
-&trans  &mt LG(NUMBER_1) NUMBER_1  &mt LG(NUMBER_2) NUMBER_2  &mt LG(NUMBER_3) NUMBER_3  &mt LG(NUMBER_4) NUMBER_4  &mt LG(NUMBER_5) NUMBER_5    &mt LG(NUMBER_6) NUMBER_6      &mt LG(NUMBER_7) NUMBER_7  &mt LG(NUMBER_8) NUMBER_8  &mt LG(NUMBER_9) NUMBER_9        &mt LG(NUMBER_0) NUMBER_0  &trans
-&trans  &trans                     &trans                     &trans                     &trans                     &kp C_BRIGHTNESS_INC         &mt LA(LEFT_ARROW) LEFT_ARROW  &mt LA(DOWN_ARROW) DOWN    &mt LA(UP_ARROW) UP_ARROW  &mt LA(RIGHT_ARROW) RIGHT_ARROW  &kp SEMICOLON              &kp SQT
-&trans  &trans                     &trans                     &trans                     &trans                     &kp C_BRIGHTNESS_DEC         &kp C_VOLUME_DOWN              &kp C_VOLUME_UP            &kp COMMA                  &kp PERIOD                       &kp SLASH                  &trans
-                                                              &trans                     &trans                     &trans                       &trans                         &trans                     &trans
+&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4          &kp NUMBER_5            &kp NUMBER_6     &kp NUMBER_7          &kp NUMBER_8       &kp NUMBER_9          &kp NUMBER_0  &trans
+&trans  &kp LCTRL     &kp LEFT_ALT  &kp LEFT_GUI  &kp LSHFT             &none                   &kp LEFT         &mt RIGHT_SHIFT DOWN  &mt RGUI UP_ARROW  &mt RALT RIGHT_ARROW  &kp RCTRL     &trans
+&trans  &none         &none         &none         &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC    &kp C_VOLUME_UP  &kp C_VOLUME_DOWN     &trans             &trans                &trans        &trans
+                                    &trans        &trans                &trans                  &trans           &trans                &trans
+            >;
+        };
+
+        symbols {
+            // -----------------------------------------------------------------------------------------
+            // |  TAB |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  | BKSP |
+            // | CTRL |     |     |     |     |     |   |  -  |  =  |  [  |  ]  |  \  |  `   |
+            // | SHFT |     |     |     |     |     |   |  _  |  +  |  {  |  }  | "|" |  ~   |
+            //                    | GUI |     | SPC |   | ENT |     | ALT |
+
+            display-name = "Symbols";
+            bindings = <
+&trans  &kp EXCL         &kp AT                           &kp HASH        &kp DLLR              &kp PRCNT           &kp CARET          &kp AMPS                   &kp ASTERISK   &kp LEFT_PARENTHESIS         &kp RIGHT_PARENTHESIS  &trans
+&trans  &mt LCTRL GRAVE  &mt (LEFT_ALT) LS(LA(NUMBER_2))  &mt LGUI MINUS  &mt LEFT_SHIFT EQUAL  &kp LEFT_BRACKET    &kp RIGHT_BRACKET  &mt RIGHT_SHIFT BACKSLASH  &mt RGUI SQT   &mt RIGHT_ALT DOUBLE_QUOTES  &mt RCTRL COLON        &trans
+&trans  &kp TILDE        &kp LA(NUMBER_3)                 &kp UNDERSCORE  &kp PLUS              &kp LEFT_BRACE      &kp RIGHT_BRACE    &kp PIPE                   &kp LESS_THAN  &kp GREATER_THAN             &kp QUESTION           &trans
+                                                          &trans          &trans                &trans              &trans             &trans                     &trans
             >;
         };
 
         bluetooth {
             bindings = <
-&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &none   &none   &none   &none  &trans  &trans
-&trans      &none         &none         &none         &none         &none           &none   &none   &none   &none  &none   &none
-&trans      &none         &none         &none         &none         &none           &none   &none   &none   &none  &none   &trans
-                                        &trans        &trans        &trans          &trans  &trans  &trans
+&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &none   &none   &none   &none  &bt BT_CLR  &trans
+&trans  &none         &none         &none         &none         &none           &none   &none   &none   &none  &none       &trans
+&trans  &none         &none         &none         &none         &none           &none   &none   &none   &none  &none       &trans
+                                    &trans        &trans        &trans          &trans  &trans  &trans
             >;
 
             display-name = "Bluetooth";
+        };
+
+        gaming {
+            bindings = <
+&trans  &kp Q  &kp W  &kp E   &kp R   &kp T     &kp Y   &kp U   &kp I      &kp O    &kp P     &trans
+&trans  &kp A  &kp S  &kp D   &kp F   &kp G     &kp H   &kp J   &kp K      &kp L    &kp SEMI  &trans
+&trans  &kp Z  &kp X  &kp C   &kp V   &kp B     &kp N   &kp M   &kp COMMA  &kp DOT  &kp FSLH  &trans
+                      &trans  &trans  &trans    &trans  &trans  &trans
+            >;
+
+            label = "Gaming";
         };
     };
 };
